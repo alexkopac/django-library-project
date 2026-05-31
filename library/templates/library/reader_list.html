@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Список читателей</title>
+</head>
+<body>
+    <h2>Список читателей библиотеки</h2>
+    <a href="{% url 'book_list' %}">Назад к книгам</a> | <a href="{% url 'logout' %}">Выйти</a>
+    <hr>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Имя Фамилия</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Дата записи</th>
+            <th>Взятые книги</th>
+        </tr>
+        {% for reader in readers %}
+        <tr>
+            <td>{{ reader.first_name }} {{ reader.last_name }}</td>
+            <td>{{ reader.phone }}</td>
+            <td>{{ reader.email }}</td>
+            <td>{{ reader.registration_date }}</td>
+            <td>
+                <ul>
+                    {% for book in reader.borrowed_books.all %}
+                        <li>"{{ book.title }}" ({{ book.author }})</li>
+                    {% empty %}
+                        <li>Нет взятых книг</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
